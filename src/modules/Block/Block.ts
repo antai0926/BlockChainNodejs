@@ -18,4 +18,13 @@ export class Block {
   static genesis() {
     return new this(GENESIS_DATA);
   }
+
+  static mineBlock({ lastBlock, data }: { lastBlock: Block; data: any }) {
+    return new this({
+      timestamp: Date.now(),
+      lastHash: lastBlock.hash,
+      hash: 'temp-hash',
+      data,
+    });
+  }
 }

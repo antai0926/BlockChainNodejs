@@ -18,7 +18,7 @@ describe('Block', () => {
     expect(block.data).toEqual(blockProps.data);
   });
 
-  describe('genesis', () => {
+  describe('genesis()', () => {
     const genesisBlock = Block.genesis();
     it('should a Block instance', () => {
       expect(genesisBlock).toBeInstanceOf(Block);
@@ -26,6 +26,28 @@ describe('Block', () => {
 
     it('should return the genesis data', () => {
       expect(genesisBlock).toEqual(GENESIS_DATA);
+    });
+  });
+
+  describe('mineBlock()', () => {
+    const lastBlock = Block.genesis();
+    const data = 'mined data';
+    const minedBlock = Block.mineBlock({ lastBlock, data });
+
+    it('should create a Block instance', () => {
+      expect(minedBlock).toBeInstanceOf(Block);
+    });
+
+    it('should set the lastHash to the hash of the last block', () => {
+      expect(minedBlock.lastHash).toEqual(lastBlock.hash);
+    });
+
+    it('should set the data to the provided data', () => {
+      expect(minedBlock.data).toEqual(data);
+    });
+
+    it('sets a `timestamp`', () => {
+      expect(minedBlock.timestamp).not.toEqual(undefined);
     });
   });
 });

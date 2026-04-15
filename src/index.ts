@@ -1,7 +1,7 @@
 import { Block } from './modules/Block/Block';
 
 function main(): void {
-  const block = Block.from({
+  const block = new Block({
     timestamp: Date.now(),
     lastHash: '----',
     hash: 'abcd1234',
