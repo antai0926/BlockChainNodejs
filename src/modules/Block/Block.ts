@@ -1,5 +1,6 @@
 import { BlockProps } from './types';
 import { GENESIS_DATA } from '../../config';
+import { cryptoHash } from '../../utils/cryptoHash';
 
 export class Block {
   public readonly timestamp: BlockProps['timestamp'];
@@ -20,10 +21,12 @@ export class Block {
   }
 
   static mineBlock({ lastBlock, data }: { lastBlock: Block; data: any }) {
+    const timestamp = Date.now();
+    const lastHash = lastBlock.hash;
     return new this({
-      timestamp: Date.now(),
-      lastHash: lastBlock.hash,
-      hash: 'temp-hash',
+      timestamp,
+      lastHash,
+      hash: cryptoHash(timestamp, lastHash, data),
       data,
     });
   }
