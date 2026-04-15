@@ -1,7 +1,9 @@
+import { Block } from './Block';
+
 describe('Block', () => {
   it('should create a block with the given properties', () => {
     const blockProps = {
-      timestamp: new Date().toISOString(),
+      timestamp: Date.now(),
       lastHash: '----',
       hash: 'abcd1234',
       data: { msg: 'hello' }
@@ -14,4 +16,4 @@ describe('Block', () => {
     expect(block.hash).toBe(blockProps.hash);
     expect(block.data).toEqual(blockProps.data);
   });
-}
+});

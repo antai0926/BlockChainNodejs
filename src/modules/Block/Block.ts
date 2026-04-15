@@ -1,10 +1,10 @@
 import { BlockProps } from "./types";
 
 export class Block {
-  public readonly timestamp: number;
-  public readonly lastHash: string;
-  public readonly hash: string;
-  public readonly data: any;
+  public readonly timestamp: BlockProps["timestamp"];
+  public readonly lastHash: BlockProps["lastHash"];
+  public readonly hash: BlockProps["hash"];
+  public readonly data: BlockProps["data"];
 
   constructor(props: BlockProps) {
     const { timestamp, lastHash, hash, data } = props;
