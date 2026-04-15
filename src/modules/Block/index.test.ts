@@ -1,4 +1,4 @@
-import { Block } from './Block';
+import Block from '.';
 import { GENESIS_DATA } from '../../config';
 
 describe('Block', () => {

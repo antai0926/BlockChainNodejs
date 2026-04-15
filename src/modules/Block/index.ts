@@ -2,7 +2,7 @@ import { BlockProps } from './types';
 import { GENESIS_DATA } from '../../config';
 import { cryptoHash } from '../../utils/cryptoHash';
 
-export class Block {
+export default class Block {
   public readonly timestamp: BlockProps['timestamp'];
   public readonly lastHash: BlockProps['lastHash'];
   public readonly hash: BlockProps['hash'];
